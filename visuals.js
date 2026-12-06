@@ -135,22 +135,22 @@
       if (bRatio >= 1.0 && fRatio <= 1.0) {
         statusLabel = "健全（緑）";
         statusCls = "is-good";
-        insightHtml = `<strong>持続的MSY管理圏内（神戸プロット右下・緑）：</strong> 漁獲圧 F/F_MSY = ${fRatio.toFixed(2)} が適正上限以下に抑えられ、30年後も資源量は B_MSY（${Bmsy.toFixed(0)}万t）を上回る ${finalB.toFixed(1)}万t を維持。安定漁獲量は年 ${Cseries[years].toFixed(1)}万t です。`;
+        insightHtml = `<strong>持続的 MSY 管理圏内（神戸プロット右下・緑）：</strong> 漁獲圧 F/F_MSY = ${fRatio.toFixed(2)} が適正上限以下で、30年後も資源量は B_MSY（${Bmsy.toFixed(0)}万t）を上回る ${finalB.toFixed(1)}万t を維持。安定漁獲量は年 ${Cseries[years].toFixed(1)}万t`;
       } else if (bRatio < 1.0 && fRatio <= 1.0) {
         statusLabel = "回復途上（黄）";
         statusCls = "is-warn";
         tone = "warn";
-        insightHtml = `<strong>資源回復フェーズ（左下・黄）：</strong> 資源水準はまだ B_MSY を下回っていますが（B/B_MSY = ${bRatio.toFixed(2)}）、漁獲圧を F_MSY 以下に抑制できているため、資源は着実に回復軌道に乗っています。`;
+        insightHtml = `<strong>資源回復フェーズ（左下・黄）：</strong> 資源水準は B_MSY 未満（B/B_MSY = ${bRatio.toFixed(2)}）だが、漁獲圧を F_MSY 以下に抑えており、着実に回復する`;
       } else if (bRatio >= 1.0 && fRatio > 1.0) {
         statusLabel = "乱獲進行（橙）";
         statusCls = "is-warn";
         tone = "warn";
-        insightHtml = `<strong>過剰漁獲の兆候（右上・橙）：</strong> 現時点ではまだ資源が残っていますが、漁獲死亡係数 F = ${F.toFixed(2)} が F_MSY（${Fmsy.toFixed(2)}）を超過中。このまま放置すると数年以内に B_MSY を割り込み赤象限へ転落します。`;
+        insightHtml = `<strong>過剰漁獲の兆候（右上・橙）：</strong> 資源はまだ残るが、漁獲死亡係数 F = ${F.toFixed(2)} が F_MSY（${Fmsy.toFixed(2)}）を超過中。放置すると数年以内に B_MSY を割り込み、赤象限へ転落する`;
       } else {
         statusLabel = "枯渇危機（赤）";
         statusCls = "is-danger";
         tone = "danger";
-        insightHtml = `<strong>乱獲・資源崩壊ゾーン（左上・赤）：</strong> F/F_MSY = ${fRatio.toFixed(2)} の過剰漁獲により、資源量は B_MSY の ${(bRatio * 100).toFixed(0)}%（${finalB.toFixed(1)}万t）まで激減。TAC削減や禁漁による緊急の F 引き下げが必要です。`;
+        insightHtml = `<strong>乱獲・資源崩壊ゾーン（左上・赤）：</strong> F/F_MSY = ${fRatio.toFixed(2)} の過剰漁獲で、資源量は B_MSY の ${(bRatio * 100).toFixed(0)}%（${finalB.toFixed(1)}万t）まで激減。TAC 削減や禁漁による緊急の F 引き下げが必要`;
       }
 
       outStatus.textContent = statusLabel;
@@ -461,12 +461,12 @@
       let msg = "";
       if (dT >= 2.0) {
         tone = "danger";
-        msg = `<strong>海洋熱波・温暖化シフト警告：</strong> 表層水温が +${dT.toFixed(1)}℃ 上昇し、${sp.name}の適水温帯（約 ${sp.optTemp}℃）が約 <strong>${Math.abs(shiftKm)} km 北上</strong>（北緯 ${shiftedLat.toFixed(1)}° 付近）しました。三陸〜道東の伝統的沿岸漁場から魚群が遠ざかり、水温躍層強化により栄養塩湧昇も阻害されやすくなります。`;
+        msg = `<strong>海洋熱波・温暖化シフト警告：</strong> 表層水温が +${dT.toFixed(1)}℃ 上昇し、${sp.name}の適水温帯（約 ${sp.optTemp}℃）が約 <strong>${Math.abs(shiftKm)} km 北上</strong>（北緯 ${shiftedLat.toFixed(1)}° 付近）。三陸〜道東の沿岸漁場から魚群が遠ざかり、水温躍層の強化で栄養塩の湧昇も阻害されやすい`;
       } else if (upwell >= 65) {
-        msg = `<strong>好漁場形成（強湧昇・潮目濃縮）：</strong> 強い湧昇流と黒潮・親潮フロントが深層の栄養塩を光合成層（水深 ${thermoclineDepth}m 以浅）へ供給。基礎生産量 ${primaryProd} mgC/m²/day の豊かな餌場に${sp.name}が高密度集積しています（HSI = ${hsi.toFixed(2)}）。`;
+        msg = `<strong>好漁場形成（強湧昇・潮目濃縮）：</strong> 強い湧昇流と黒潮・親潮フロントが深層の栄養塩を光合成層（水深 ${thermoclineDepth}m 以浅）へ供給。基礎生産量 ${primaryProd} mgC/m²/day の餌場に${sp.name}が高密度で集まる（HSI = ${hsi.toFixed(2)}）`;
       } else {
         tone = hsi < 0.5 ? "warn" : "";
-        msg = `<strong>${sp.name}（適水温 ${sp.optTemp}℃ 前後）：</strong> 現在の好適中心は北緯 ${shiftedLat.toFixed(1)}°・水深 ${sp.depthPref}m 付近。湧昇強度を上げると水温躍層が浅くなり、植物プランクトンと好漁場指数（HSI）が大きく上昇します。`;
+        msg = `<strong>${sp.name}（適水温 ${sp.optTemp}℃ 前後）：</strong> 現在の好適中心は北緯 ${shiftedLat.toFixed(1)}°・水深 ${sp.depthPref}m 付近。湧昇強度を上げると水温躍層が浅くなり、植物プランクトンと好漁場指数（HSI）が大きく上昇`;
       }
       setInsight(insight, msg, tone);
 
@@ -774,11 +774,11 @@
       if (minSize >= Lmat) {
         m4V.textContent = "良好（産卵後漁獲）";
         setStatusClass(m4V, "is-good");
-        setInsight(insight, `<strong>成長乱獲・加入乱獲を防止：</strong> 漁獲規制サイズ（${minSize} cm・約${Math.max(0.2, ageAtMin).toFixed(1)}歳）が成熟体長（${Lmat} cm）以上にあるため、多くの個体が少なくとも1回は産卵を経験してから漁獲されます。体重は体長の約3乗（W = aL³）で急増するため、少し待って獲るだけで水揚げ重量も飛躍的に増えます。`, "");
+        setInsight(insight, `<strong>成長乱獲・加入乱獲を防止：</strong> 漁獲規制サイズ（${minSize} cm・約${Math.max(0.2, ageAtMin).toFixed(1)}歳）が成熟体長（${Lmat} cm）以上のため、多くの個体が少なくとも 1 回は産卵してから漁獲される。体重は体長の約 3 乗（W = aL³）で急増するので、少し待って獲るだけで水揚げ重量も大きく増える。`, "");
       } else {
         m4V.textContent = "要注意（未成魚漁獲）";
         setStatusClass(m4V, "is-danger");
-        setInsight(insight, `<strong>未成魚漁獲のリスク：</strong> 規制サイズ ${minSize} cm は成熟体長 ${Lmat} cm を下回っています。体長が半分のうちに獲ると体重は約 1/8 にしかならず（成長乱獲）、さらに産卵前の親魚候補が減る（加入乱獲）二重の損失が発生します。`, "danger");
+        setInsight(insight, `<strong>未成魚漁獲のリスク：</strong> 規制サイズ ${minSize} cm は成熟体長 ${Lmat} cm 未満。体長が半分のうちに獲ると体重は約 1/8 にしかならず（成長乱獲）、産卵前の親魚候補も減る（加入乱獲）二重の損失。`, "danger");
       }
 
       const { ctx, w, h } = setupCanvas(canvas);
@@ -926,7 +926,7 @@
       m4V.textContent = effPct.toFixed(0) + " % / 段階";
 
       setStatusClass(m4V, effPct >= 12 ? "is-good" : effPct >= 8 ? "is-warn" : "is-danger");
-      setInsight(insight, `<strong>栄養段階（Trophic Level）と海の生産力：</strong> 生態効率 ${effPct}% の海では、クロマグロ（TL 4.5）${targetKg} kg を育てるのに植物プランクトンが <strong>${reqTuna >= 1000 ? (reqTuna / 1000).toFixed(1) + " トン" : Math.round(reqTuna) + " kg"}</strong> 必要です。これはマイワシ（TL 3.0）の約 <strong>${ratioTunaVsSardine.toFixed(1)} 倍</strong> にあたり、「小さな浮魚や貝・海藻を食卓に取り入れること」が地球の海洋資源を持続させる上でいかに合理的かを示しています。`, "");
+      setInsight(insight, `<strong>栄養段階（Trophic Level）と海の生産力：</strong> 生態効率 ${effPct}% の海でクロマグロ（TL 4.5）${targetKg} kg を育てるには、植物プランクトンが <strong>${reqTuna >= 1000 ? (reqTuna / 1000).toFixed(1) + " トン" : Math.round(reqTuna) + " kg"}</strong> 必要。マイワシ（TL 3.0）の約 <strong>${ratioTunaVsSardine.toFixed(1)} 倍</strong>で、小さな浮魚や貝・海藻を食べるほうが海洋資源に無理が少ない。`, "");
 
       const { ctx, w, h } = setupCanvas(canvas);
       ctx.fillStyle = C.paper;
@@ -1132,14 +1132,14 @@
         statusText = "危険（水質悪化）";
         statusCls = "is-danger";
         tone = "danger";
-        msg = `<strong>急性毒性リスク発生：</strong> 現在の条件（${temp.toFixed(1)}℃・pH ${pH.toFixed(2)}）では全アンモニアのうち <strong>${(fNh3 * 100).toFixed(1)}%</strong> が猛毒の非イオン化 NH₃（${finalNh3.toFixed(3)} mg/L、安全基準 &lt;0.025）へ変換されています。pH を 7.2〜7.5 付近に抑え、生物濾過能力や換水率を増強してください。`;
+        msg = `<strong>急性毒性リスク発生：</strong> 現在の条件（${temp.toFixed(1)}℃・pH ${pH.toFixed(2)}）では全アンモニアの <strong>${(fNh3 * 100).toFixed(1)}%</strong> が猛毒の非イオン化 NH₃（${finalNh3.toFixed(3)} mg/L、安全基準 &lt;0.025）になる。pH を 7.2〜7.5 付近に抑え、生物濾過能力や換水率を増強する`;
       } else if (finalNh3 >= 0.025 || doLevel < 6.5 || finalNo3 > 120) {
         statusText = "注意（ストレス域）";
         statusCls = "is-warn";
         tone = "warn";
-        msg = `<strong>慢性ストレス警戒：</strong> NH₃ = ${finalNh3.toFixed(3)} mg/L、硝酸 NO₃⁻ = ${finalNo3.toFixed(0)} mg/L。魚の摂餌効率が低下し推定 FCR が ${fcr.toFixed(2)} まで悪化しています。生物濾過の強化または換水率アップで改善します。`;
+        msg = `<strong>慢性ストレス警戒：</strong> NH₃ = ${finalNh3.toFixed(3)} mg/L、硝酸 NO₃⁻ = ${finalNo3.toFixed(0)} mg/L。摂餌効率が下がり、推定 FCR は ${fcr.toFixed(2)} まで悪化。生物濾過の強化か換水率アップで改善する`;
       } else {
-        msg = `<strong>理想的な硝化バランス：</strong> 生物濾過槽が排泄アンモニアを速やかに低毒性の NO₃⁻（${finalNo3.toFixed(0)} mg/L）へ酸化。NH₃ 比率は ${(fNh3 * 100).toFixed(2)}%（${finalNh3.toFixed(3)} mg/L）に抑えられ、溶存酸素 DO = ${doLevel.toFixed(1)} mg/L・推定 FCR = <strong>${fcr.toFixed(2)}</strong> の高効率循環養殖が維持されています。`;
+        msg = `<strong>理想的な硝化バランス：</strong> 生物濾過槽が排泄アンモニアを低毒性の NO₃⁻（${finalNo3.toFixed(0)} mg/L）へ速やかに酸化。NH₃ 比率は ${(fNh3 * 100).toFixed(2)}%（${finalNh3.toFixed(3)} mg/L）に収まり、溶存酸素 DO = ${doLevel.toFixed(1)} mg/L・推定 FCR = <strong>${fcr.toFixed(2)}</strong> の高効率循環養殖を維持`;
       }
 
       outStatus.textContent = statusText;
@@ -1404,9 +1404,9 @@
       let msg = "";
       if (twoWayLossDb > 18) {
         tone = "warn";
-        msg = `<strong>高周波の深海減衰に注意：</strong> ${freqKHz} kHz は距離分解能（${rangeResCm.toFixed(0)} cm）やプランクトン検知に優れますが、水深 ${schoolDepth}m での往復吸収減衰が <strong>${twoWayLossDb.toFixed(1)} dB</strong> に達し深層エコーが弱まります。深海の魚群探査には 38 kHz などの低周波が有利です。また目合 ${meshMm}mm（L₅₀ = ${L50.toFixed(1)}cm）で 22cm 稚魚の約 <strong>${escapePct.toFixed(0)}%</strong> が網目を抜けて保護されます。`;
+        msg = `<strong>高周波の深海減衰に注意：</strong> ${freqKHz} kHz は距離分解能（${rangeResCm.toFixed(0)} cm）やプランクトン検知に優れるが、水深 ${schoolDepth}m での往復吸収減衰が <strong>${twoWayLossDb.toFixed(1)} dB</strong> に達し、深層エコーが弱まる。深海の魚群探査には 38 kHz などの低周波が有利。目合 ${meshMm}mm（L₅₀ = ${L50.toFixed(1)}cm）では 22cm 稚魚の約 <strong>${escapePct.toFixed(0)}%</strong> が網目を抜けて保護される`;
       } else {
-        msg = `<strong>音響探査 ＆ 選択漁獲バランス：</strong> ${freqKHz} kHz・パルス幅 ${pulseMs.toFixed(1)}ms により、水深 ${schoolDepth}m の魚群を往復吸収損失 ${twoWayLossDb.toFixed(1)} dB・分解能 ${rangeResCm.toFixed(0)} cm で明瞭に捉えています。目合 ${meshMm}mm の選択体長 L₅₀ は ${L50.toFixed(1)} cm（22cm 稚魚放流率 ${escapePct.toFixed(0)}%）です。`;
+        msg = `<strong>音響探査 ＆ 選択漁獲バランス：</strong> ${freqKHz} kHz・パルス幅 ${pulseMs.toFixed(1)}ms で、水深 ${schoolDepth}m の魚群を往復吸収損失 ${twoWayLossDb.toFixed(1)} dB・分解能 ${rangeResCm.toFixed(0)} cm で明瞭に捉える。目合 ${meshMm}mm の選択体長 L₅₀ は ${L50.toFixed(1)} cm（22cm 稚魚放流率 ${escapePct.toFixed(0)}%）`;
       }
       setInsight(insight, msg, tone);
 
@@ -1729,15 +1729,15 @@
       let msg = "";
       if (histRisk >= 0.65) {
         tone = "danger";
-        msg = `<strong>ヒスタミン食中毒警戒：</strong> ${spRates.label}を ${tempC.toFixed(1)}℃ で ${checkHr}時間保管すると、遊離ヒスチジンからヒスタミンが生成される危険域に入ります。ヒスタミンは<strong>加熱しても分解されない</strong>ため、直ちに 0〜4℃ 以下での保冷が必須です。`;
+        msg = `<strong>ヒスタミン食中毒警戒：</strong> ${spRates.label}を ${tempC.toFixed(1)}℃ で ${checkHr}時間保管すると、遊離ヒスチジンからヒスタミンが生成される危険域に入る。ヒスタミンは<strong>加熱しても分解されない</strong>ため、直ちに 0〜4℃ 以下で保冷する`;
       } else if (curK <= 20) {
-        msg = `<strong>刺身適性（K値 ${curK.toFixed(1)}% ≤ 20%）：</strong> ${checkHr}時間後の旨味成分 IMP（イノシン酸）割合は <strong>${curImp.toFixed(1)}%</strong>。${method === "ikejime" ? "活け締め・神経締めにより初期ATPが保たれ、死後硬直を遅らせつつ旨味がゆっくり最大化されています。" : "氷蔵・低温管理により鮮度低下が抑えられています。"}`;
+        msg = `<strong>刺身適性（K値 ${curK.toFixed(1)}% ≤ 20%）：</strong> ${checkHr}時間後の旨味成分 IMP（イノシン酸）割合は <strong>${curImp.toFixed(1)}%</strong>。${method === "ikejime" ? "活け締め・神経締めで初期 ATP が保たれ、死後硬直が遅れて旨味がゆっくり最大化する" : "氷蔵・低温管理で鮮度低下を抑えている"}`;
       } else if (curK <= 60) {
         tone = "warn";
-        msg = `<strong>加熱調理推奨域（K値 ${curK.toFixed(1)}%）：</strong> 生食の目安（20%）を超えています。煮魚・焼き魚・フライ等の加熱調理に適した鮮度帯です。活け締めや氷温（-1〜0℃）管理へ切り替えると刺身可能時間が劇的に延びます。`;
+        msg = `<strong>加熱調理推奨域（K値 ${curK.toFixed(1)}%）：</strong> 生食の目安（20%）超。煮魚・焼き魚・フライ等の加熱調理向きの鮮度帯。活け締めや氷温（-1〜0℃）管理に切り替えると、刺身にできる時間が大きく延びる`;
       } else {
         tone = "danger";
-        msg = `<strong>初期腐敗域（K値 ${curK.toFixed(1)}% &gt; 60%）：</strong> ATP分解が終末生成物（HxR・Hx）へ進行し、生臭み（TMA等）や微生物増殖が懸念される状態です。食用には適しません。`;
+        msg = `<strong>初期腐敗域（K値 ${curK.toFixed(1)}% &gt; 60%）：</strong> ATP 分解が終末生成物（HxR・Hx）まで進み、生臭み（TMA 等）や微生物増殖が懸念される。食用には不適`;
       }
       setInsight(insight, msg, tone);
 
@@ -1973,26 +1973,26 @@
       if (Math.abs(E - EmeySocial) <= 6 && subPct === 0) {
         regime = "MEY最適管理";
         regCls = "is-good";
-        msg = `<strong>最大経済生産量（MEY）付近：</strong> 努力量 ${E} 隻（E_MEY ≈ ${EmeySocial.toFixed(0)}隻）は MSY（${Emsy}隻）より少なく、海の資源を <strong>${stockRatio.toFixed(0)}%K</strong> も温存しながら社会純利益 <strong>+${curSocialProfit.toFixed(1)}億円</strong> を最大化しています。`;
+        msg = `<strong>最大経済生産量（MEY）付近：</strong> 努力量 ${E} 隻（E_MEY ≈ ${EmeySocial.toFixed(0)}隻）は MSY（${Emsy}隻）より少なく、資源を <strong>${stockRatio.toFixed(0)}%K</strong> 残したまま社会純利益 <strong>+${curSocialProfit.toFixed(1)}億円</strong> を最大化`;
       } else if (subPct >= 15 && E > Emsy) {
         regime = "補助金誘発乱獲";
         regCls = "is-danger";
         tone = "danger";
-        msg = `<strong>悪性補助金（燃油・造船補助 ${subPct}%）の罠：</strong> 見かけの民間費用が下がるため、本来赤字で撤退すべき過剰な漁船（オープンアクセス均衡 E_OA ≈ ${Eoa.toFixed(0)}隻）まで操業が続き、資源は ${stockRatio.toFixed(0)}%K まで枯渇・税金を含む社会純利益は <strong>${curSocialProfit.toFixed(1)}億円</strong> へ悪化します（WTO漁業補助金協定で禁止対象）。`;
+        msg = `<strong>悪性補助金（燃油・造船補助 ${subPct}%）の罠：</strong> 見かけの民間費用が下がり、本来は赤字で撤退すべき過剰な漁船（オープンアクセス均衡 E_OA ≈ ${Eoa.toFixed(0)}隻）まで操業が続く。資源は ${stockRatio.toFixed(0)}%K まで枯渇し、税金を含む社会純利益は <strong>${curSocialProfit.toFixed(1)}億円</strong> へ悪化（WTO 漁業補助金協定で禁止対象）`;
       } else if (E > Emsy + 4) {
         regime = "乱獲・レント消失";
         regCls = "is-danger";
         tone = "danger";
-        msg = `<strong>共有地の悲劇（過剰努力）：</strong> 努力量 ${E} 隻は E_MSY（${Emsy}隻）を超過。漁船を増やしているのに漁獲量は減り続け、資源残存率は ${stockRatio.toFixed(0)}%K に低下。オープンアクセス均衡（E_OA ≈ ${Eoa.toFixed(0)}隻）では経済利益が完全に消滅します。`;
+        msg = `<strong>共有地の悲劇（過剰努力）：</strong> 努力量 ${E} 隻は E_MSY（${Emsy}隻）超。漁船を増やしても漁獲量は減り続け、資源残存率は ${stockRatio.toFixed(0)}%K に低下。オープンアクセス均衡（E_OA ≈ ${Eoa.toFixed(0)}隻）では経済利益が消滅する`;
       } else if (Math.abs(E - Emsy) <= 4) {
         regime = "MSY（最大漁獲）";
         regCls = "is-warn";
         tone = "warn";
-        msg = `<strong>最大持続生産量（MSY）点：</strong> 漁獲量は最大（${curYield.toFixed(1)}千t）ですが、漁業コストを加味すると E_MEY（${EmeySocial.toFixed(0)}隻）へ少し努力量を絞るほうが資源も純利益も向上します。`;
+        msg = `<strong>最大持続生産量（MSY）点：</strong> 漁獲量は最大（${curYield.toFixed(1)}千t）だが、漁業コストを加味すると E_MEY（${EmeySocial.toFixed(0)}隻）へ努力量を少し絞るほうが資源も純利益も向上`;
       } else {
         regime = "低漁獲・高資源";
         regCls = "is-good";
-        msg = `<strong>資源温存ゾーン：</strong> 現在の努力量 ${E} 隻では資源が ${stockRatio.toFixed(0)}%K と極めて潤沢です。最適経済点 E_MEY は約 ${EmeySocial.toFixed(0)} 隻です。`;
+        msg = `<strong>資源温存ゾーン：</strong> 現在の努力量 ${E} 隻では資源が ${stockRatio.toFixed(0)}%K と潤沢。最適経済点 E_MEY は約 ${EmeySocial.toFixed(0)} 隻`;
       }
 
       outRegime.textContent = regime;

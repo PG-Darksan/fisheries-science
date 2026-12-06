@@ -207,7 +207,7 @@
       gridEl.innerHTML = "";
 
       if (!filtered.length) {
-        gridEl.innerHTML = `<p style="grid-column:1/-1;color:var(--ink-muted);font-size:0.88rem;margin:10px 0;">該当する用語が見つかりませんでした。別のキーワードでお試しください。</p>`;
+        gridEl.innerHTML = `<p style="grid-column:1/-1;color:var(--ink-muted);font-size:0.88rem;margin:10px 0;">該当する用語なし。別のキーワードで検索</p>`;
         return;
       }
 
