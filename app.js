@@ -342,6 +342,9 @@
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     initNavigation();
+    if (typeof window.initFisheriesVideos === "function") {
+      window.initFisheriesVideos();
+    }
     initQuiz();
     initGlossary();
     initGlobalSearch();
