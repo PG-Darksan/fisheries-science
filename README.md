@@ -2,7 +2,7 @@
 
 水産学（Fisheries Science）の全領域を体系的に学べる、インタラクティブWeb学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/fisheries-science/
+- **公開URL（GitHub Pages）**: https://fisheries-science.hisator-notebook.com/
 
 ## 主な収録コンテンツ
 
